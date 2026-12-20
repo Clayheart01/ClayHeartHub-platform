@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --ink:#191b1b; --ivory:#f5f2ec; --clay:#d65a32; --page-pad:1.25rem; --header-h:4.5rem; }
+@media (min-width:768px){ :root{ --page-pad:2rem; --header-h:5rem; } }
+@media (min-width:1280px){ :root{ --page-pad:4rem; } }
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory font-sans text-base leading-7 text-ink antialiased; }
+  h1,h2,h3,h4 { @apply font-display font-bold tracking-tight; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--clay); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+  .on-ink :focus-visible { outline-color: #e6a88d; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+  }
+}
+@layer components {
+  .page-x { @apply mx-auto w-full max-w-page px-[var(--page-pad)]; }
+  .section-y { @apply py-20 md:py-28 lg:py-36; }
+  .eyebrow { @apply font-sans text-xs font-semibold uppercase tracking-[0.22em]; }
+  .t-display { @apply text-[2.6rem] leading-[1] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[5.5rem]; }
+  .t-section { @apply text-4xl leading-[1.04] tracking-[-0.035em] md:text-5xl lg:text-6xl; }
+  .t-card { @apply text-2xl leading-tight tracking-[-0.02em] md:text-[1.7rem]; }
+  .lede { @apply max-w-prose text-lg leading-8 md:text-xl md:leading-9; }
+  .accent-serif { @apply font-accent font-normal italic tracking-normal; }
+}
+
+/* ---- Intro splash ---- */
+#intro { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000;
+  opacity: 1; transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1); animation: intro-failsafe 0s 9.5s forwards; }
+#intro[data-state="out"] { opacity: 0; pointer-events: none; }
+#intro .intro-img { display: block; max-width: none; opacity: 0; transform: scale(1.07);
+  animation: intro-in 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; will-change: opacity, transform; }
+#intro[data-state="out"] .intro-img { transform: scale(1); transition: transform 1.1s ease-out; }
+/* Landscape screens: fill the screen. */
+@media (min-aspect-ratio: 1/1) { #intro .intro-img { width: 100%; height: 100%; object-fit: cover; } }
+/* Portrait phones: enlarge so the crest is clearly visible, and melt the edges into black. */
+@media (max-aspect-ratio: 1/1) { #intro .intro-img { width: 175vw; height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); } }
+@keyframes intro-in { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: scale(1); } }
+@keyframes intro-failsafe { to { visibility: hidden; opacity: 0; } }
+/* Page behind the intro: no scrolling, and entrance animations wait until the intro is gone. */
+html.intro-active, html.intro-active body { overflow: hidden; }
+html.intro-active .animate-fade-up { animation-play-state: paused; }
+html.intro-seen #intro { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #intro .intro-img { animation: intro-fade 1s ease 0s forwards; transform: none; }
+  #intro[data-state="out"] .intro-img { transition: none; }
+  @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+@media print { #intro { display: none; } }

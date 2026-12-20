@@ -1,0 +1,1 @@
+See brand-guidelines.md for the full palette, typography and logo rules. Utility classes: `.t-display`, `.t-section`, `.t-card`, `.lede`, `.eyebrow`, `.accent-serif`, `.page-x`, `.section-y`. Images: `lib/images.ts`. Content seams: `lib/content.ts`, `lib/repo.ts`.
